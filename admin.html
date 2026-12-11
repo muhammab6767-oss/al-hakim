@@ -59,7 +59,7 @@
 
   /* products */
   .plist{display:grid;gap:10px}
-  .prow{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:72px 1fr auto auto;gap:14px;align-items:center}
+  .prow{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:72px 1fr auto auto auto;gap:14px;align-items:center}
   .prow.off{opacity:.55}
   .thumb{width:72px;height:72px;border-radius:10px;background:var(--img);display:grid;place-items:center;overflow:hidden}
   .thumb img{width:100%;height:100%;object-fit:cover}
@@ -69,6 +69,13 @@
   .pinfo .meta span+span::before{content:" · "}
   .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px}
   .tag.hid{background:#F3F4F6;color:var(--muted)}
+  .pricebox{display:grid;grid-template-columns:auto 92px;align-items:center;gap:2px 8px}
+  .pricebox .lbl{font-size:12px;color:var(--muted);text-align:right;line-height:1.2}
+  .pricebox .cur{position:relative}
+  .pricebox .cur::before{content:"$";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700}
+  .pricebox input{padding:8px 8px 8px 22px;font-weight:700;text-align:left}
+  .pricebox input.saving{border-color:var(--orange)}
+  .pricebox .bag{grid-column:2;font-size:12px;color:var(--g);font-weight:600;white-space:nowrap}
   .stockbox{display:flex;align-items:center;gap:6px}
   .stockbox .lbl{font-size:12px;color:var(--muted);text-align:right;line-height:1.2;margin-right:4px}
   .stockbox input{width:70px;text-align:center;font-weight:700;padding:8px 6px}
@@ -135,7 +142,10 @@
     .bar input[type=search]{width:100%}
     .prow{grid-template-columns:60px 1fr;gap:10px}
     .thumb{width:60px;height:60px}
-    .stockbox,.pact{grid-column:1/-1}
+    .stockbox,.pact,.pricebox{grid-column:1/-1}
+    .pricebox{grid-template-columns:auto 1fr;justify-content:start}
+    .pricebox .lbl{text-align:left}
+    .pricebox .cur{max-width:140px}
     .stockbox{justify-content:space-between}
     .stockbox .lbl{text-align:left}
     .pact{justify-content:flex-end}
@@ -338,7 +348,12 @@ function renderProducts(){
       <label class="thumb thumb-up" title="Загрузить фото">${thumbHtml(p)}<span class="cam">${p.photo ? "Заменить" : "+ Фото"}</span><input type="file" accept="image/*" data-photo hidden></label>
       <div class="pinfo">
         <b>${esc(p.ru)}</b>${p.active ? "" : `<span class="tag hid">скрыт с сайта</span>`}
-        <div class="meta"><span>${esc(p.art)}</span><span>${p.cat === "women" ? "Женское" : "Мужское"}</span><span>${money(p.price)} за шт</span><span>${fmt(p.pack)} шт в мешке</span><span>${money(p.price * p.pack)} за мешок</span></div>
+        <div class="meta"><span>${esc(p.art)}</span><span>${p.cat === "women" ? "Женское" : "Мужское"}</span><span>${fmt(p.pack)} шт в мешке</span></div>
+      </div>
+      <div class="pricebox">
+        <span class="lbl">Цена<br>за 1 шт</span>
+        <span class="cur"><input type="number" min="0" step="0.01" inputmode="decimal" value="${p.price.toFixed(2)}" data-price aria-label="Цена за 1 шт, $: ${esc(p.ru)}"></span>
+        <span class="bag" data-bag>${money(p.price * p.pack)} за мешок</span>
       </div>
       <div class="stockbox">
         <span class="lbl">Мешков<br>в наличии</span>
@@ -376,6 +391,22 @@ async function quickPhoto(input){
     p.photo = url; renderProducts(); toast("Фото сохранено — уже на сайте");
   } catch (err) { row.classList.remove("busy"); toast(errText(err), true); }
 }
+
+// быстрое изменение цены за 1 шт
+async function setPrice(input){
+  const row = input.closest(".prow"); const p = products.find(x => x.id === row.dataset.id); if (!p) return;
+  const v = Math.round(Number(String(input.value).replace(",", ".")) * 100) / 100;
+  if (input.value === "" || !(v >= 0)) { input.value = p.price.toFixed(2); return toast("Введите цену, например 2.50", true); }
+  if (v === p.price) { input.value = v.toFixed(2); return; }
+  const old = p.price; p.price = v; input.value = v.toFixed(2); input.classList.add("saving");
+  row.querySelector("[data-bag]").textContent = money(v * p.pack) + " за мешок";
+  const { error } = await sb.from("products").update({ price: v }).eq("id", p.id);
+  input.classList.remove("saving");
+  if (error) { p.price = old; input.value = old.toFixed(2); row.querySelector("[data-bag]").textContent = money(old * p.pack) + " за мешок"; return toast(errText(error), true); }
+  toast(`Цена сохранена: ${money(v)} за шт · ${money(v * p.pack)} за мешок`);
+}
+// Enter в поле цены = сохранить
+$("#plist").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-price]")) e.target.blur(); });
 
 // быстрое изменение наличия
 async function setStock(id, value, row){
@@ -415,6 +446,7 @@ $("#plist").addEventListener("click", async e => {
 });
 $("#plist").addEventListener("change", e => {
   if (e.target.matches("[data-photo]")) return quickPhoto(e.target);
+  if (e.target.matches("[data-price]")) return setPrice(e.target);
   if (!e.target.matches("[data-stock]")) return;
   const row = e.target.closest(".prow"); clearTimeout(stockTimers[row.dataset.id]);
   setStock(row.dataset.id, e.target.value, row);
