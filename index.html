@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Hakim — одежда оптом</title>
+<meta name="description" content="Al Hakim — оптовая продажа одежды в Узбекистане. Только оптом, целыми мешками. Цены в долларах за штуку и за мешок. Отправим в любой город. Тел. +998 97 233-95-95">
+<meta name="theme-color" content="#15803D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Al Hakim — одежда оптом">
+<meta property="og:description" content="Мужская и женская одежда оптом, целыми мешками. Цены и наличие на сайте. Отправим в любой город Узбекистана.">
+<meta property="og:locale" content="ru_RU">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F4F6;
+    --card:#FFFFFF;
+    --text:#1A1D23;
+    --muted:#6B7280;
+    --line:#E5E7EB;
+    --img:#F1F3F6;
+    --blue:#15803D;
+    --blue-dark:#166534;
+    --blue-soft:#E7F6EC;
+    --green:#16A34A;
+    --orange:#D97706;
+    --red:#DC2626;
+    --font:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --wrap:1240px;
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:tabular-nums}
+  a{color:inherit}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  :focus-visible{outline:3px solid rgba(21,128,61,.45);outline-offset:2px;border-radius:8px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+  .top .wrap{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"logo search lang cart";align-items:center;gap:20px;height:72px}
+  .logo{grid-area:logo;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo .mark{width:38px;height:38px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:.02em}
+  .logo .name{display:flex;flex-direction:column;line-height:1.1}
+  .logo b{font-size:19px;font-weight:700}
+  .logo small{font-size:12px;color:var(--muted)}
+  .search{grid-area:search;position:relative;max-width:560px;width:100%}
+  .search input{width:100%;height:44px;border:2px solid var(--blue);border-radius:12px;padding:0 14px 0 42px;background:var(--card);font-size:15px}
+  .search input:focus{outline:none;box-shadow:0 0 0 4px rgba(21,128,61,.15)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+  .lang{grid-area:lang;display:flex;background:var(--bg);border-radius:10px;padding:3px}
+  .lang button{font-size:13px;font-weight:600;padding:6px 11px;border-radius:8px;color:var(--muted)}
+  .lang button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .cart-btn{grid-area:cart;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;height:44px;padding:0 16px;border-radius:12px;font-weight:600;font-size:15px}
+  .cart-btn:hover{background:var(--blue-dark)}
+  .cart-btn svg{width:20px;height:20px}
+  .cart-btn .count{background:#fff;color:var(--blue);border-radius:999px;min-width:22px;padding:0 6px;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+  nav.links{background:var(--card);border-bottom:1px solid var(--line)}
+  nav.links .wrap{display:flex;gap:24px;height:44px;align-items:center;overflow-x:auto;scrollbar-width:none}
+  nav.links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap}
+  nav.links a:hover{color:var(--blue)}
+
+  /* ---------- banner ---------- */
+  .hero{padding:24px 0 0}
+  .banner{background:linear-gradient(120deg,#14532D 0%,#15803D 55%,#22A355 100%);color:#fff;border-radius:20px;padding:44px 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+  .banner::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .eyebrow{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;margin-bottom:16px}
+  h1{font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin-bottom:14px}
+  h1 em{font-style:normal;color:#BBF7D0}
+  .lead{font-size:17px;opacity:.9;max-width:520px;margin-bottom:26px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px;transition:background .15s}
+  .btn-primary{background:#fff;color:var(--blue)}
+  .btn-primary:hover{background:#F0FAF3}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.24)}
+  .example{position:relative;z-index:1;background:var(--card);color:var(--text);border-radius:16px;padding:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45);max-width:340px;justify-self:end;width:100%}
+  .example .ex-top{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+  .example .ex-img{width:64px;height:64px;border-radius:12px;background:var(--img);display:grid;place-items:center;flex:none}
+  .example .ex-img svg{width:44px}
+  .example .ex-name{font-weight:600}
+  .example .ex-art{font-size:13px;color:var(--muted)}
+  .example .row{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;border-top:1px solid var(--line)}
+  .example .row span:first-child{color:var(--muted)}
+  .example .row b{font-weight:600}
+  .example .row.tot{background:var(--blue-soft);border:0;border-radius:10px;padding:10px 12px;margin-top:6px}
+  .example .row.tot span:first-child{color:var(--text);font-weight:500}
+  .example .row.tot b{color:var(--blue);font-size:18px}
+
+  /* ---------- terms ---------- */
+  .terms{padding:16px 0 0}
+  .terms .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .term{background:var(--card);border-radius:var(--r);padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+  .term::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:6px;box-shadow:0 0 0 5px var(--blue-soft)}
+  .term dt{font-size:13px;color:var(--muted);margin-bottom:2px}
+  .term dd{font-size:15px;font-weight:600;line-height:1.35}
+  .term dd a{color:var(--blue);text-decoration:none;white-space:nowrap}
+  .term dd a:hover{text-decoration:underline}
+
+  /* ---------- sections ---------- */
+  section.block{padding:40px 0}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:18px;flex-wrap:wrap}
+  h2{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .sub{color:var(--muted);max-width:560px;margin-top:4px;font-size:15px}
+  .stock-date{font-size:13px;color:var(--green);font-weight:500;margin-top:6px}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .filters button{height:38px;padding:0 16px;border-radius:999px;font-weight:500;font-size:14px;background:var(--card);border:1px solid var(--line)}
+  .filters button:hover{border-color:var(--blue);color:var(--blue)}
+  .filters button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+  .filters [data-instock][aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+  .filters .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+
+  /* ---------- product cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s}
+  .card:hover{box-shadow:0 10px 30px -12px rgba(17,24,39,.25)}
+  .card .pic{position:relative;aspect-ratio:1/1;background:var(--img);display:grid;place-items:center;margin:8px;border-radius:10px}
+  .card .pic svg{width:52%;height:auto}
+  .card .art{position:absolute;left:8px;top:8px;font-size:12px;font-weight:500;background:rgba(255,255,255,.9);color:var(--muted);padding:2px 8px;border-radius:6px}
+  .card .body{padding:4px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:15px;font-weight:500;line-height:1.35;order:2}
+  .price{order:1;display:grid;gap:8px}
+  .pp{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .pp b{font-size:26px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+  .pp span{font-size:14px;color:var(--muted)}
+  .pack{display:grid;gap:4px;font-size:14px}
+  .pack div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .pack dt{color:var(--muted)}
+  .pack dd{font-weight:600;white-space:nowrap}
+  .pack .tot{background:var(--blue-soft);border-radius:8px;padding:7px 10px}
+  .pack .tot dt{color:var(--text)}
+  .pack .tot dd{color:var(--blue);font-size:16px;font-weight:700}
+  .stock{order:3;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--green)}
+  .stock::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .stock.low{color:var(--orange)}
+  .stock.out{color:var(--red)}
+  .sizes-row{order:4;display:flex;gap:4px;flex-wrap:wrap}
+  .sizes-row span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted)}
+  .buy{order:5;display:flex;gap:8px;margin-top:auto;padding-top:6px}
+  .step{display:flex;align-items:center;background:var(--bg);border-radius:10px}
+  .step button{width:34px;height:42px;font-size:18px;color:var(--text)}
+  .step button:disabled{opacity:.3;cursor:not-allowed}
+  .step .qty{min-width:22px;text-align:center;white-space:nowrap}
+  .step output{font-weight:600}
+  .step .qty small{font-size:12px;color:var(--muted)}
+  .add{flex:1;background:var(--blue);color:#fff;border-radius:10px;font-weight:600;font-size:14px;padding:0 10px;min-height:42px}
+  .add:hover{background:var(--blue-dark)}
+  .add.in{background:var(--blue-soft);color:var(--blue)}
+  .add:disabled{background:var(--bg);color:var(--muted);cursor:not-allowed}
+  .card.sold .pic{opacity:.5}
+  .card.sold .pp b,.card.sold .pack .tot dd{color:var(--muted)}
+  .card.sold .pack .tot{background:var(--bg)}
+
+  /* ---------- how ---------- */
+  .how .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+  .steps li{counter-increment:s;background:var(--card);border-radius:var(--r);padding:20px}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;margin-bottom:12px}
+  .steps h3{font-size:16px;font-weight:600;margin-bottom:4px}
+  .steps p{color:var(--muted);font-size:14px}
+
+  /* ---------- contacts ---------- */
+  .contacts .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:start}
+  .clist{list-style:none;background:var(--card);border-radius:var(--r);padding:4px 20px}
+  .clist li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .clist li:last-child{border-bottom:0}
+  .clist .k{font-size:14px;color:var(--muted)}
+  .clist .v{font-weight:600}
+  .clist a{text-decoration:none;color:var(--blue)}
+
+  footer{background:var(--card);border-top:1px solid var(--line);padding:24px 0 100px;color:var(--muted);font-size:14px;margin-top:20px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .admin-link{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:13px}
+  footer .admin-link:hover{color:var(--blue);border-color:var(--blue)}
+
+  /* ---------- order drawer ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(17,24,39,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+  .scrim.open{opacity:1;pointer-events:auto}
+  aside.order{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--card);z-index:50;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+  aside.order.open{transform:none}
+  .order-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .order-head h2{font-size:22px}
+  .close{width:40px;height:40px;border-radius:10px;font-size:24px;background:var(--bg)}
+  .order-body{flex:1;overflow:auto;padding:4px 20px 20px}
+  .line{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .line .n{font-weight:600;font-size:15px}
+  .line .d{font-size:13px;color:var(--muted);grid-column:1}
+  .line .s{font-weight:700;text-align:right;grid-row:1/3;grid-column:2;align-self:center}
+  .line .rm{grid-column:1;justify-self:start;font-size:13px;color:var(--red);padding:2px 0}
+  .empty{padding:36px 0;color:var(--muted)}
+  .empty b{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
+  .totals{display:flex;justify-content:space-between;padding:14px 0;font-size:18px;font-weight:700}
+  .form{display:grid;gap:12px;margin-top:4px}
+  .form label{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:500}
+  .form input{font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  .form input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,128,61,.15)}
+  .order-foot{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:8px}
+  .btn-send{background:var(--blue);color:#fff;height:52px;font-size:16px}
+  .btn-send:hover{background:var(--blue-dark)}
+  .btn-send:disabled{opacity:.6;cursor:wait}
+  .or-also{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+  .btn-tg,.btn-wa{background:var(--card);color:var(--blue);border:2px solid var(--blue);height:42px;font-size:14px}
+  .btn-tg:hover,.btn-wa:hover{background:var(--blue-soft)}
+  .empty.ok b{color:var(--blue)}
+  .card .pic.photo{display:block;overflow:hidden}
+  .card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .example .ex-img{overflow:hidden}
+  .example .ex-img img{width:100%;height:100%;object-fit:cover}
+  .demo-note{background:#FEF3C7;color:#92400E;font-size:13px;text-align:center;padding:8px 12px}
+  .copy{font-size:14px;color:var(--muted);text-decoration:underline;justify-self:center;padding:4px}
+  .hint{font-size:13px;color:var(--red);min-height:1em;text-align:center}
+
+  .mbar{display:none}
+
+  @media (max-width:960px){
+    .top .wrap{grid-template-columns:1fr auto auto;grid-template-areas:"logo lang cart" "search search search";height:auto;padding-top:10px;padding-bottom:10px;gap:10px 12px}
+    .search{max-width:none}
+    .banner{grid-template-columns:1fr;padding:32px 28px}
+    .example{justify-self:start}
+    .terms .wrap{grid-template-columns:1fr 1fr}
+    .how .steps{grid-template-columns:1fr 1fr}
+    .contacts .wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 12px}
+    .top .wrap{grid-template-columns:1fr auto;grid-template-areas:"logo lang" "search search";height:auto;padding-top:10px;padding-bottom:10px;gap:10px}
+    .search{max-width:none}
+    .cart-btn{display:none}
+    .hero{padding-top:12px}
+    .banner{padding:24px 20px;border-radius:16px;gap:24px}
+    .lead{font-size:15px}
+    .example{max-width:none}
+    .terms .wrap{grid-template-columns:1fr;gap:8px}
+    .how .steps{grid-template-columns:1fr}
+    .clist li{grid-template-columns:1fr;gap:0}
+    section.block{padding:28px 0}
+    .grid{grid-template-columns:1fr 1fr;gap:8px}
+    .card .pic{margin:6px}
+    .card .body{padding:2px 10px 10px;gap:6px}
+    .card h3{font-size:14px}
+    .pp b{font-size:20px}
+    .pp span{font-size:12px}
+    .pack{font-size:12px}
+    .pack div{flex-direction:column;gap:0}
+    .pack .tot{padding:6px 8px}
+    .pack .tot dd{font-size:15px}
+    .stock{font-size:12px}
+    .buy{flex-direction:column;gap:6px}
+    .step{justify-content:space-between}
+    .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:35;background:var(--card);border-radius:14px;padding:10px 10px 10px 16px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px -6px rgba(17,24,39,.35)}
+    .mbar .info{font-size:14px;font-weight:600}
+    .mbar button{background:var(--blue);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px}
+  }
+  @media (max-width:360px){ .grid{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Al Hakim"><span class="mark">AH</span><span class="name"><b>Al Hakim</b><small data-i18n="logoTag">опт</small></span></a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="search" data-i18n-ph="searchPh" placeholder="Поиск по названию или артикулу" aria-label="Поиск" autocomplete="off">
+    </label>
+    <div class="lang" role="group" aria-label="Язык / Til">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+    </div>
+    <button type="button" class="cart-btn" data-open-order>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h6M9 5a2 2 0 0 0-2 2v0h10v0a2 2 0 0 0-2-2M7 7H5v14h14V7h-2"/><path d="M9 12h6M9 16h4"/></svg>
+      <span data-i18n="order">Заявка</span> <span class="count" data-count>0</span>
+    </button>
+  </div>
+</header>
+<nav class="links" aria-label="Разделы">
+  <div class="wrap">
+    <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+    <a href="#terms" data-i18n="navTerms">Условия</a>
+    <a href="#how" data-i18n="navHow">Как заказать</a>
+    <a href="#contacts" data-i18n="navContacts">Контакты</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="banner">
+        <div>
+          <p class="eyebrow" data-i18n="heroEyebrow">Оптовая продажа одежды · Узбекистан</p>
+          <h1 data-i18n-html="heroTitle">Одежда оптом<br>для <em>магазинов</em><br>и продавцов</h1>
+          <p class="lead" data-i18n="heroLead">Продаём только оптом — целыми мешками. Мужская и женская одежда. Смотрите цену за штуку и за весь мешок, отправляйте заявку — менеджер подтвердит наличие.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog" data-i18n="heroCta">Смотреть цены и наличие</a>
+            <a class="btn btn-ghost" href="#how" data-i18n="heroCta2">Как заказать</a>
+          </div>
+        </div>
+        <div class="example" aria-hidden="true">
+          <div class="ex-top">
+            <div class="ex-img" data-ex-icon></div>
+            <div><div class="ex-name" data-ex-name></div><div class="ex-art"><span data-i18n="tagArt">Арт.</span> <span data-ex-art></span></div></div>
+          </div>
+          <div class="row"><span data-i18n="tagPrice">Цена за 1 шт</span><b data-ex-price></b></div>
+          <div class="row"><span data-i18n="tagRun">В мешке</span><b data-ex-pack></b></div>
+          <div class="row tot"><span data-i18n="packSum">Сумма за мешок</span><b data-ex-sum></b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="terms" id="terms">
+    <dl class="wrap">
+      <div class="term"><dt data-i18n="t1k">Продажа</dt><dd data-i18n="t1v">Только оптом, в розницу не продаём</dd></div>
+      <div class="term"><dt data-i18n="t2k">Минимальный заказ</dt><dd data-i18n="t2v">От 1 мешка на модель</dd></div>
+      <div class="term"><dt data-i18n="cPhone">Телефон</dt><dd><a data-phone-link href="#"></a></dd></div>
+      <div class="term"><dt data-i18n="t4k">Доставка</dt><dd data-i18n="t4v">Сами отправим в любой город</dd></div>
+    </dl>
+  </div>
+
+  <section class="block" id="catalog">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 data-i18n="catTitle">Каталог</h2>
+          <p class="sub" data-i18n="catSub">Цена за 1 штуку и за весь мешок. Товар продаётся только целыми мешками.</p>
+          <p class="stock-date" id="stockDate"></p>
+        </div>
+        <div class="filters" role="group" aria-label="Категории">
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="fAll">Все</button>
+          <button type="button" data-filter="men" aria-pressed="false" data-i18n="fMen">Мужское</button>
+          <button type="button" data-filter="women" aria-pressed="false" data-i18n="fWomen">Женское</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button type="button" data-instock aria-pressed="false" data-i18n="onlyIn">Только в наличии</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="block how" id="how">
+    <div class="wrap">
+      <div class="head"><h2 data-i18n="howTitle">Как заказать</h2></div>
+      <ol class="steps">
+        <li><h3 data-i18n="s1h">Выберите модели</h3><p data-i18n="s1p">Укажите в каталоге, сколько линеек каждой модели вам нужно.</p></li>
+        <li><h3 data-i18n="s2h">Отправьте заявку</h3><p data-i18n="s2p">В Telegram или WhatsApp — список товаров соберётся сам.</p></li>
+        <li><h3 data-i18n="s3h">Получите подтверждение</h3><p data-i18n="s3p">Менеджер подтвердит наличие, цвета и итоговую сумму.</p></li>
+        <li><h3 data-i18n="s4h">Оплата и отправка</h3><p data-i18n="s4p">Мы сами отправим товар в ваш город.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block contacts" id="contacts">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="cTitle">Контакты</h2>
+        <p class="sub" data-i18n="cSub">Звоните или пишите — ответим на вопросы по наличию, ценам и доставке.</p>
+      </div>
+      <ul class="clist">
+        <li><span class="k" data-i18n="cPhone">Телефон</span><span class="v"><a data-phone-link href="#"></a></span></li>
+        <li><span class="k">Telegram</span><span class="v"><a data-tg-link href="#" target="_blank" rel="noopener"></a></span></li>
+        <li><span class="k" data-i18n="cAddr">Адрес</span><span class="v" data-i18n="addr">г. Ташкент</span></li>
+        <li><span class="k" data-i18n="cHours">Режим работы</span><span class="v" data-i18n="hours">Пн–Сб, 9:00–18:00</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<p class="demo-note" id="demoNote" hidden>Демо-режим: база Supabase ещё не подключена (config.js). Заявки видны только в админке этого браузера.</p>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Al Hakim</span>
+    <span data-i18n="footNote">Только оптовые продажи</span>
+    <a class="admin-link" href="admin.html" rel="nofollow" data-i18n="adminLink">Вход для директора</a>
+  </div>
+</footer>
+
+<div class="mbar" aria-live="polite">
+  <span class="info" data-mbar-info></span>
+  <button type="button" data-open-order data-i18n="openOrder">Открыть заявку</button>
+</div>
+
+<div class="scrim" data-close-order></div>
+<aside class="order" role="dialog" aria-modal="true" aria-labelledby="orderTitle" aria-hidden="true">
+  <div class="order-head">
+    <h2 id="orderTitle" data-i18n="order">Заявка</h2>
+    <button type="button" class="close" data-close-order aria-label="Закрыть">×</button>
+  </div>
+  <div class="order-body">
+    <div id="lines"></div>
+    <div class="totals" id="totals"></div>
+    <div class="form">
+      <label><span data-i18n="fName">Ваше имя</span><input id="fName" autocomplete="name"></label>
+      <label><span data-i18n="fCity">Город</span><input id="fCity" autocomplete="address-level2"></label>
+      <label><span data-i18n="fPhone">Телефон</span><input id="fPhone" type="tel" autocomplete="tel" placeholder="+998"></label>
+    </div>
+  </div>
+  <div class="order-foot">
+    <p class="hint" id="hint" role="status"></p>
+    <button type="button" class="btn btn-send" id="sendSite" data-i18n="sendSite">Отправить заявку</button>
+    <p class="or-also" data-i18n="orAlso">или отправьте сами:</p>
+    <a class="btn btn-tg" id="sendTg" href="#" target="_blank" rel="noopener" data-i18n="sendTg">Отправить в Telegram</a>
+    <a class="btn btn-wa" id="sendWa" href="#" target="_blank" rel="noopener" data-i18n="sendWa">Отправить в WhatsApp</a>
+    <button type="button" class="copy" id="copyBtn" data-i18n="copy">Скопировать текст заявки</button>
+  </div>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+/* Товары, цены и наличие берутся из базы (их меняет директор в admin.html).
+   Настройки — в config.js. */
+const { CFG, esc, safeUrl, fmt, money, iconSvg, normProduct } = window.AH;
+const sb = window.AH.makeClient();
+const LOW_STOCK = 5; // при таком остатке и меньше метка становится жёлтой — «мало»
+let PRODUCTS = [];
+let loadState = "loading"; // loading | ok | error
+
+const T = {
+  ru:{
+    logoTag:"опт", navCatalog:"Цены и наличие", navTerms:"Условия", navHow:"Как заказать", navContacts:"Контакты", order:"Заявка",
+    heroEyebrow:"Оптовая продажа одежды · Узбекистан",
+    heroTitle:"Одежда оптом<br>для <em>магазинов</em><br>и продавцов",
+    heroLead:"Продаём только оптом — целыми мешками. Мужская и женская одежда. Смотрите цену за штуку и за весь мешок, отправляйте заявку — менеджер подтвердит наличие.",
+    heroCta:"Смотреть цены и наличие", heroCta2:"Как заказать",
+    tagArt:"Арт.", tagPrice:"Цена за 1 шт", tagRun:"В мешке",
+    t1k:"Продажа", t1v:"Только оптом, в розницу не продаём",
+    t2k:"Минимальный заказ", t2v:"От 1 мешка на модель",
+    t4k:"Доставка", t4v:"Сами отправим в любой город",
+    catTitle:"Цены и наличие", catSub:"Цена за 1 штуку и за весь мешок. Товар продаётся только целыми мешками.",
+    fAll:"Все", fMen:"Мужское", fWomen:"Женское", onlyIn:"Только в наличии", searchPh:"Поиск по названию или артикулу", noFound:"Ничего не найдено. Попробуйте другое название или артикул.",
+    inStock:"В наличии", lowStock:"Мало", outStock:"Нет в наличии", stockDate:d=>`Наличие на ${d}`, emptyFilter:"Сейчас нет товаров в наличии в этой категории.",
+    loading:"Загружаем товары…", loadErr:p=>`Не удалось загрузить товары. Обновите страницу или позвоните: ${p}`,
+    art:"Арт.", pcs:"шт", perPc:"за 1 шт", packLbl:"В мешке", packSum:"Сумма за мешок", runs:"меш.",
+    add:"В заявку", added:"Обновить заявку",
+    howTitle:"Как заказать",
+    s1h:"Выберите модели", s1p:"Укажите в каталоге, сколько мешков каждой модели вам нужно.",
+    s2h:"Отправьте заявку", s2p:"Прямо на сайте, в Telegram или WhatsApp — список товаров соберётся сам.",
+    s3h:"Получите подтверждение", s3p:"Менеджер подтвердит наличие, цвета и итоговую сумму.",
+    s4h:"Оплата и отправка", s4p:"Мы сами отправим товар в ваш город.",
+    cTitle:"Контакты", cSub:"Звоните или пишите — ответим на вопросы по наличию, ценам и доставке.",
+    cPhone:"Телефон", cAddr:"Адрес", cHours:"Режим работы", addr:"г. Ташкент", hours:"Пн–Сб, 9:00–18:00",
+    footNote:"Только оптовые продажи", adminLink:"Вход для директора", openOrder:"Открыть заявку",
+    emptyH:"Заявка пуста", emptyP:"Добавьте товары из каталога: выберите количество мешков и нажмите «В заявку».",
+    remove:"Убрать", total:"Итого",
+    fName:"Ваше имя", fCity:"Город", fPhone:"Телефон",
+    sendSite:"Отправить заявку", sending:"Отправляем…",
+    sentOk:"Заявка отправлена! Менеджер скоро позвонит вам.", sendErr:"Не удалось отправить. Попробуйте ещё раз или отправьте в WhatsApp.",
+    needContacts:"Укажите имя и телефон", orAlso:"или отправьте сами:",
+    sendTg:"Отправить в Telegram", sendWa:"Отправить в WhatsApp", copy:"Скопировать текст заявки",
+    copied:"Текст заявки скопирован", needItems:"Сначала добавьте товары в заявку",
+    msgHead:"Заявка на опт — Al Hakim", msgName:"Имя", msgCity:"Город", msgPhone:"Телефон",
+    mbar:(n,s)=>`${n} меш. · ${s}`,
+  },
+  uz:{
+    logoTag:"ulgurji", navCatalog:"Narx va mavjudlik", navTerms:"Shartlar", navHow:"Qanday buyurtma berish", navContacts:"Aloqa", order:"Buyurtma",
+    heroEyebrow:"Kiyimlarni ulgurji sotish · O'zbekiston",
+    heroTitle:"Do'konlar va<br><em>sotuvchilar</em> uchun<br>ulgurji kiyimlar",
+    heroLead:"Faqat ulgurji — butun qoplab sotamiz. Erkaklar va ayollar kiyimlari. 1 dona va butun qop narxini ko‘ring, buyurtma yuboring — menejer mavjudligini tasdiqlaydi.",
+    heroCta:"Narx va mavjudlikni ko‘rish", heroCta2:"Qanday buyurtma berish",
+    tagArt:"Art.", tagPrice:"1 dona narxi", tagRun:"Qopda",
+    t1k:"Savdo", t1v:"Faqat ulgurji, chakana sotmaymiz",
+    t2k:"Minimal buyurtma", t2v:"Har bir modeldan 1 qopdan",
+    t4k:"Yetkazib berish", t4v:"Istalgan shaharga o'zimiz jo'natamiz",
+    catTitle:"Narxlar va mavjudlik", catSub:"1 dona va butun qop narxi. Mahsulot faqat butun qop bilan sotiladi.",
+    fAll:"Hammasi", fMen:"Erkaklar", fWomen:"Ayollar", onlyIn:"Faqat mavjudlari", searchPh:"Nomi yoki artikul bo‘yicha qidirish", noFound:"Hech narsa topilmadi. Boshqa nom yoki artikulni kiriting.",
+    inStock:"Mavjud", lowStock:"Kam qoldi", outStock:"Mavjud emas", stockDate:d=>`${d} holatiga mavjudlik`, emptyFilter:"Bu toifada hozir mavjud mahsulot yo‘q.",
+    loading:"Mahsulotlar yuklanmoqda…", loadErr:p=>`Mahsulotlarni yuklab bo‘lmadi. Sahifani yangilang yoki qo‘ng‘iroq qiling: ${p}`,
+    art:"Art.", pcs:"dona", perPc:"1 dona uchun", packLbl:"Qopda", packSum:"Qop summasi", runs:"qop",
+    add:"Buyurtmaga", added:"Yangilash",
+    howTitle:"Qanday buyurtma berish",
+    s1h:"Modellarni tanlang", s1p:"Katalogda har bir modeldan nechta qop kerakligini belgilang.",
+    s2h:"Buyurtma yuboring", s2p:"Saytda, Telegram yoki WhatsApp orqali — ro'yxat avtomatik tuziladi.",
+    s3h:"Tasdiqni oling", s3p:"Menejer mavjudligi, ranglar va umumiy summani tasdiqlaydi.",
+    s4h:"To'lov va jo'natish", s4p:"Mahsulotni shahringizga o'zimiz jo'natamiz.",
+    cTitle:"Aloqa", cSub:"Qo'ng'iroq qiling yoki yozing — mavjudlik, narx va yetkazib berish bo'yicha javob beramiz.",
+    cPhone:"Telefon", cAddr:"Manzil", cHours:"Ish vaqti", addr:"Toshkent sh.", hours:"Du–Sha, 9:00–18:00",
+    footNote:"Faqat ulgurji savdo", adminLink:"Direktor uchun kirish", openOrder:"Buyurtmani ochish",
+    emptyH:"Buyurtma bo'sh", emptyP:"Katalogdan mahsulot qo'shing: qoplar sonini tanlang va «Buyurtmaga» tugmasini bosing.",
+    remove:"O'chirish", total:"Jami",
+    fName:"Ismingiz", fCity:"Shahar", fPhone:"Telefon",
+    sendSite:"Buyurtma yuborish", sending:"Yuborilmoqda…",
+    sentOk:"Buyurtma yuborildi! Menejer tez orada qo‘ng‘iroq qiladi.", sendErr:"Yuborib bo‘lmadi. Qayta urinib ko‘ring yoki WhatsApp orqali yuboring.",
+    needContacts:"Ism va telefonni kiriting", orAlso:"yoki o‘zingiz yuboring:",
+    sendTg:"Telegramga yuborish", sendWa:"WhatsApp orqali yuborish", copy:"Buyurtma matnidan nusxa olish",
+    copied:"Buyurtma matni nusxalandi", needItems:"Avval buyurtmaga mahsulot qo'shing",
+    msgHead:"Ulgurji buyurtma — Al Hakim", msgName:"Ism", msgCity:"Shahar", msgPhone:"Telefon",
+    mbar:(n,s)=>`${n} qop · ${s}`,
+  }
+};
+
+let lang = "ru", filter = "all", onlyIn = false, query = "";
+let cart = {}; // art -> мешков
+const qty = {}; // art -> выбрано на карточке
+try { cart = JSON.parse(localStorage.getItem("alhakim-cart") || "{}") || {}; } catch(e) { cart = {}; }
+try { const l = localStorage.getItem("alhakim-lang"); if (l === "uz" || l === "ru") lang = l; } catch(e) {}
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const t = k => T[lang][k];
+const save = () => { try { localStorage.setItem("alhakim-cart", JSON.stringify(cart)); } catch(e) {} };
+const byArt = art => PRODUCTS.find(x => x.art === art);
+const picHtml = (p, w) => p.photo
+  ? `<img src="${esc(p.photo)}" alt="${esc(p[lang])}" loading="lazy">`
+  : iconSvg(p.icon, "#1A1D23", w);
+
+function cleanCart(){
+  for (const art of Object.keys(cart)) {
+    const p = byArt(art);
+    if (!p || !p.stock) delete cart[art]; else cart[art] = Math.max(1, Math.min(cart[art], p.stock));
+  }
+  save();
+}
+
+async function loadProducts(){
+  if (!sb) { loadState = "error"; return renderAll(); }
+  const timer = setTimeout(() => { if (loadState === "loading") { loadState = "error"; renderAll(); } }, 15000);
+  try {
+    const { data, error } = await sb.from("products").select("*").eq("active", true)
+      .order("sort", { ascending: true }).order("created_at", { ascending: true });
+    if (error) throw error;
+    PRODUCTS = (data || []).map(normProduct);
+    loadState = "ok";
+    cleanCart();
+  } catch (e) {
+    console.error(e);
+    loadState = "error";
+  } finally { clearTimeout(timer); }
+  renderAll();
+}
+
+function renderGrid(){
+  const g = $("#grid");
+  if (loadState === "loading") { g.innerHTML = `<p class="sub">${esc(t("loading"))}</p>`; return; }
+  if (loadState === "error") { g.innerHTML = `<p class="sub">${esc(T[lang].loadErr(CFG.phone))}</p>`; return; }
+  const list = PRODUCTS
+    .filter(p => (filter === "all" || p.cat === filter) && (!onlyIn || p.stock > 0))
+    .filter(p => !query || [p.art, p.ru, p.uz].some(s => s.toLowerCase().includes(query)))
+    .sort((a, b) => (b.stock > 0) - (a.stock > 0)); // сначала то, что есть
+  if (!list.length) { g.innerHTML = `<p class="sub">${query ? t("noFound") : t("emptyFilter")}</p>`; return; }
+  g.innerHTML = list.map(p => {
+    const sold = !(p.stock > 0);
+    const a = esc(p.art);
+    const q = sold ? 0 : (qty[p.art] ?? (cart[p.art] || 1));
+    const inCart = !!cart[p.art];
+    const badge = sold
+      ? `<span class="stock out">${t("outStock")}</span>`
+      : `<span class="stock${p.stock <= LOW_STOCK ? " low" : ""}">${p.stock <= LOW_STOCK ? t("lowStock") : t("inStock")} · ${fmt(p.stock)} ${t("runs")}</span>`;
+    return `<article class="card${sold ? " sold" : ""}">
+      <div class="pic${p.photo ? " photo" : ""}">${picHtml(p)}<span class="art">${t("art")} ${a}</span></div>
+      <div class="body">
+        ${badge}
+        <h3>${esc(p[lang])}</h3>
+        ${p.sizes.length ? `<div class="sizes-row">${p.sizes.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}
+        <div class="price">
+          <div class="pp"><b>${money(p.price)}</b><span>${t("perPc")}</span></div>
+          <dl class="pack">
+            <div><dt>${t("packLbl")}</dt><dd>${fmt(p.pack)} ${t("pcs")}</dd></div>
+            <div class="tot"><dt>${t("packSum")}</dt><dd>${money(p.price * p.pack)}</dd></div>
+          </dl>
+        </div>
+        <div class="buy">
+          <div class="step"><button type="button" data-dec="${a}" aria-label="−"${sold ? " disabled" : ""}>−</button><span class="qty"><output aria-live="polite">${q}</output> <small>${t("runs")}</small></span><button type="button" data-inc="${a}" aria-label="+"${sold ? " disabled" : ""}>+</button></div>
+          <button type="button" class="add${inCart ? " in" : ""}" data-add="${a}"${sold ? " disabled" : ""}>${sold ? t("outStock") : inCart ? t("added") : t("add")}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function totals(){
+  let bags = 0, pcs = 0, sum = 0;
+  for (const [art, runs] of Object.entries(cart)) {
+    const p = byArt(art); if (!p) continue;
+    bags += runs; pcs += runs * p.pack; sum += runs * p.pack * p.price;
+  }
+  return {bags, pcs, sum};
+}
+
+function orderItems(){
+  return Object.entries(cart).map(([art, runs]) => {
+    const p = byArt(art); if (!p) return null;
+    return { art: p.art, name: p.ru, bags: runs, pack: p.pack, pcs: runs * p.pack, price: p.price, sum: Math.round(runs * p.pack * p.price * 100) / 100 };
+  }).filter(Boolean);
+}
+
+function renderOrder(){
+  const items = Object.entries(cart).filter(([a]) => byArt(a));
+  const L = $("#lines");
+  if (!items.length) {
+    L.innerHTML = `<div class="empty"><b>${t("emptyH")}</b>${t("emptyP")}</div>`;
+  } else {
+    L.innerHTML = items.map(([art, runs]) => {
+      const p = byArt(art), n = runs * p.pack;
+      return `<div class="line"><span class="n">${esc(p.art)} · ${esc(p[lang])}</span>
+        <span class="d">${runs} ${t("runs")} × ${fmt(p.pack)} = ${fmt(n)} ${t("pcs")} × ${money(p.price)}</span>
+        <span class="s">${money(n * p.price)}</span>
+        <button type="button" class="rm" data-rm="${esc(art)}">${t("remove")}</button></div>`;
+    }).join("");
+  }
+  const {bags, sum} = totals();
+  $("#totals").innerHTML = items.length ? `<span>${t("total")}: ${fmt(bags)} ${t("runs")}</span><span>${money(sum)}</span>` : "";
+  $$("[data-count]").forEach(e => e.textContent = fmt(bags));
+  $("[data-mbar-info]").textContent = T[lang].mbar(fmt(bags), money(sum));
+  updateLinks();
+}
+
+function message(){
+  const lines = [t("msgHead"), ""];
+  const name = $("#fName").value.trim(), city = $("#fCity").value.trim(), phone = $("#fPhone").value.trim();
+  if (name) lines.push(`${t("msgName")}: ${name}`);
+  if (city) lines.push(`${t("msgCity")}: ${city}`);
+  if (phone) lines.push(`${t("msgPhone")}: ${phone}`);
+  if (name || city || phone) lines.push("");
+  let i = 1;
+  for (const [art, runs] of Object.entries(cart)) {
+    const p = byArt(art); if (!p) continue;
+    const n = runs * p.pack;
+    lines.push(`${i++}. ${p.art} ${p[lang]} — ${runs} ${t("runs")} × ${fmt(p.pack)} ${t("pcs")} = ${fmt(n)} ${t("pcs")} × ${money(p.price)} = ${money(n * p.price)}`);
+  }
+  const {bags, sum} = totals();
+  lines.push("", `${t("total")}: ${fmt(bags)} ${t("runs")}, ${money(sum)}`);
+  return lines.join("\n");
+}
+
+function updateLinks(){
+  const text = encodeURIComponent(message());
+  const digits = String(CFG.phone || "").replace(/\D/g, "");
+  $("#sendWa").href = `https://wa.me/${digits}?text=${text}`;
+  $("#sendTg").href = CFG.telegram
+    ? `https://t.me/${encodeURIComponent(CFG.telegram)}?text=${text}`
+    : `https://t.me/share/url?url=&text=${text}`;
+}
+
+function renderHeroExample(){
+  const ex = PRODUCTS.find(p => p.stock > 0) || PRODUCTS[0];
+  const box = $(".example");
+  box.hidden = !ex;
+  if (!ex) return;
+  $("[data-ex-icon]").innerHTML = picHtml(ex, 3);
+  $("[data-ex-name]").textContent = ex[lang];
+  $("[data-ex-art]").textContent = ex.art;
+  $("[data-ex-price]").textContent = money(ex.price);
+  $("[data-ex-pack]").textContent = `${fmt(ex.pack)} ${t("pcs")}`;
+  $("[data-ex-sum]").textContent = money(ex.price * ex.pack);
+}
+
+function renderStockDate(){
+  const times = PRODUCTS.map(p => new Date(p.updated_at).getTime()).filter(n => !isNaN(n));
+  $("#stockDate").textContent = times.length ? T[lang].stockDate(new Date(Math.max(...times)).toLocaleDateString("ru-RU")) : "";
+}
+
+function renderAll(){ renderHeroExample(); renderStockDate(); renderGrid(); renderOrder(); }
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach(e => { const v = T[lang][e.dataset.i18n]; if (typeof v === "string") e.textContent = v; });
+  $$("[data-i18n-html]").forEach(e => { e.innerHTML = T[lang][e.dataset.i18nHtml]; });
+  $$("[data-i18n-ph]").forEach(e => { e.placeholder = T[lang][e.dataset.i18nPh]; });
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderAll();
+}
+
+/* отправка заявки прямо в CRM (таблица orders) */
+let sendingNow = false;
+async function sendToCrm(btn){
+  if (sendingNow) return;
+  if (!totals().bags) return flash(t("needItems"));
+  const name = $("#fName").value.trim(), city = $("#fCity").value.trim(), phone = $("#fPhone").value.trim();
+  if (!name || phone.replace(/\D/g, "").length < 5) { flash(t("needContacts")); (!name ? $("#fName") : $("#fPhone")).focus(); return; }
+  if (!sb) return flash(t("sendErr"), true);
+  sendingNow = true; btn.disabled = true; btn.textContent = t("sending");
+  const {bags, sum} = totals();
+  try {
+    const { error } = await sb.from("orders").insert({
+      name: name.slice(0, 100), phone: phone.slice(0, 30), city: city.slice(0, 100),
+      items: orderItems(), total_bags: bags, total_sum: Math.round(sum * 100) / 100, lang,
+    });
+    if (error) throw error;
+    cart = {}; for (const k in qty) delete qty[k]; save();
+    renderGrid(); renderOrder();
+    $("#lines").innerHTML = `<div class="empty ok"><b>✓ ${esc(t("sentOk"))}</b></div>`;
+  } catch (e) {
+    console.error(e);
+    flash(t("sendErr"), true);
+  } finally {
+    sendingNow = false; btn.disabled = false; btn.textContent = t("sendSite");
+  }
+}
+
+/* события */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button, a"); if (!b) return;
+  const d = b.dataset;
+  if (d.lang) { lang = d.lang; try { localStorage.setItem("alhakim-lang", lang); } catch(_) {} applyLang(); }
+  else if (d.filter) { filter = d.filter; $$("[data-filter]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderGrid(); }
+  else if ("instock" in d) { onlyIn = !onlyIn; b.setAttribute("aria-pressed", onlyIn); renderGrid(); }
+  else if (d.inc || d.dec) {
+    const art = d.inc || d.dec, cur = qty[art] ?? (cart[art] || 1);
+    const max = byArt(art)?.stock || 1;
+    qty[art] = Math.max(1, Math.min(max, cur + (d.inc ? 1 : -1)));
+    b.parentElement.querySelector("output").textContent = qty[art];
+  }
+  else if (d.add) {
+    cart[d.add] = qty[d.add] ?? (cart[d.add] || 1); save();
+    b.classList.add("in"); b.textContent = t("added"); renderOrder();
+  }
+  else if (d.rm) { delete cart[d.rm]; delete qty[d.rm]; save(); renderOrder(); renderGrid(); }
+  else if ("openOrder" in d) openOrder(true);
+  else if ("closeOrder" in d) openOrder(false);
+  else if (b.id === "sendSite") sendToCrm(b);
+  else if (b.id === "sendTg" || b.id === "sendWa") {
+    if (!totals().pcs) { e.preventDefault(); flash(t("needItems")); }
+  }
+  else if (b.id === "copyBtn") {
+    if (!totals().pcs) return flash(t("needItems"));
+    navigator.clipboard?.writeText(message()).then(() => flash(t("copied")), () => flash(""));
+  }
+});
+$(".scrim").addEventListener("click", () => openOrder(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") openOrder(false); });
+$$("#fName, #fCity, #fPhone").forEach(i => i.addEventListener("input", updateLinks));
+$("#search").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+$("#search").addEventListener("keydown", e => {
+  if (e.key === "Enter") document.querySelector("#catalog").scrollIntoView({behavior: "smooth"});
+});
+
+let lastFocus = null;
+function openOrder(open){
+  const a = $("aside.order");
+  if (open === a.classList.contains("open")) return;
+  a.classList.toggle("open", open); $(".scrim").classList.toggle("open", open);
+  a.setAttribute("aria-hidden", !open);
+  if (open) { lastFocus = document.activeElement; renderOrder(); setTimeout(() => $(".close").focus(), 50); }
+  else lastFocus?.focus();
+}
+let hintTimer;
+function flash(msg, sticky){
+  const h = $("#hint"); h.textContent = msg; clearTimeout(hintTimer);
+  if (!sticky) hintTimer = setTimeout(() => h.textContent = "", 3000);
+}
+
+/* контакты */
+$$("[data-phone-link]").forEach(pl => { pl.textContent = CFG.phone; pl.href = "tel:" + String(CFG.phone).replace(/[^\d+]/g, ""); });
+const tl = $("[data-tg-link]");
+if (CFG.telegram) { tl.textContent = "@" + CFG.telegram; tl.href = "https://t.me/" + encodeURIComponent(CFG.telegram); }
+else { tl.textContent = "@—"; tl.removeAttribute("href"); }
+$("#year").textContent = new Date().getFullYear();
+$("#demoNote").hidden = !(sb && sb.demo);
+
+applyLang();
+loadProducts();
+</script>
+</body>
+</html>
