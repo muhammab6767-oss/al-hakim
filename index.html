@@ -42,7 +42,7 @@
 
   /* ---------- header ---------- */
   header.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
-  .top .wrap{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"logo search lang cart";align-items:center;gap:20px;height:72px}
+  .top .wrap{display:grid;grid-template-columns:auto 1fr auto auto auto;grid-template-areas:"logo search lang acct cart";align-items:center;gap:20px;height:72px}
   .logo{grid-area:logo;display:flex;align-items:center;gap:10px;text-decoration:none}
   .logo .mark{width:38px;height:38px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:.02em}
   .logo .name{display:flex;flex-direction:column;line-height:1.1}
@@ -55,6 +55,10 @@
   .lang{grid-area:lang;display:flex;background:var(--bg);border-radius:10px;padding:3px}
   .lang button{font-size:13px;font-weight:600;padding:6px 11px;border-radius:8px;color:var(--muted)}
   .lang button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .acct-btn{grid-area:acct;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+  .acct-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .acct-btn svg{width:20px;height:20px}
+  .acct-btn.in{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
   .cart-btn{grid-area:cart;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;height:44px;padding:0 16px;border-radius:12px;font-weight:600;font-size:15px}
   .cart-btn:hover{background:var(--blue-dark)}
   .cart-btn svg{width:20px;height:20px}
@@ -206,6 +210,7 @@
   .btn-tg,.btn-wa{background:var(--card);color:var(--blue);border:2px solid var(--blue);height:42px;font-size:14px}
   .btn-tg:hover,.btn-wa:hover{background:var(--blue-soft)}
   .empty.ok b{color:var(--blue)}
+  .empty.ok a{display:inline-block;margin-top:10px;color:var(--blue);font-weight:600}
   .card .pic.photo{display:block;overflow:hidden}
   .card .pic img{width:100%;height:100%;object-fit:cover;display:block}
   .example .ex-img{overflow:hidden}
@@ -217,7 +222,7 @@
   .mbar{display:none}
 
   @media (max-width:960px){
-    .top .wrap{grid-template-columns:1fr auto auto;grid-template-areas:"logo lang cart" "search search search";height:auto;padding-top:10px;padding-bottom:10px;gap:10px 12px}
+    .top .wrap{grid-template-columns:1fr auto auto auto;grid-template-areas:"logo lang acct cart" "search search search search";height:auto;padding-top:10px;padding-bottom:10px;gap:10px 12px}
     .search{max-width:none}
     .banner{grid-template-columns:1fr;padding:32px 28px}
     .example{justify-self:start}
@@ -227,9 +232,11 @@
   }
   @media (max-width:640px){
     .wrap{padding:0 12px}
-    .top .wrap{grid-template-columns:1fr auto;grid-template-areas:"logo lang" "search search";height:auto;padding-top:10px;padding-bottom:10px;gap:10px}
+    .top .wrap{grid-template-columns:1fr auto auto;grid-template-areas:"logo lang acct" "search search search";height:auto;padding-top:10px;padding-bottom:10px;gap:10px}
     .search{max-width:none}
     .cart-btn{display:none}
+    .acct-btn{padding:0 10px}
+    .acct-btn span{display:none}
     .hero{padding-top:12px}
     .banner{padding:24px 20px;border-radius:16px;gap:24px}
     .lead{font-size:15px}
@@ -272,6 +279,10 @@
       <button type="button" data-lang="ru" aria-pressed="true">RU</button>
       <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
     </div>
+    <a class="acct-btn" href="cabinet.html" aria-label="Личный кабинет">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <span data-acct-label data-i18n="cabinet">Кабинет</span>
+    </a>
     <button type="button" class="cart-btn" data-open-order>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h6M9 5a2 2 0 0 0-2 2v0h10v0a2 2 0 0 0-2-2M7 7H5v14h14V7h-2"/><path d="M9 12h6M9 16h4"/></svg>
       <span data-i18n="order">Заявка</span> <span class="count" data-count>0</span>
@@ -445,7 +456,7 @@ const T = {
     s4h:"Оплата и отправка", s4p:"Мы сами отправим товар в ваш город.",
     cTitle:"Контакты", cSub:"Звоните или пишите — ответим на вопросы по наличию, ценам и доставке.",
     cPhone:"Телефон", cAddr:"Адрес", cHours:"Режим работы", addr:"г. Ташкент", hours:"Пн–Сб, 9:00–18:00",
-    footNote:"Только оптовые продажи", adminLink:"Вход для директора", openOrder:"Открыть заявку",
+    footNote:"Только оптовые продажи", cabinet:"Кабинет", myCabinet:"Мой кабинет", trackInCab:"Статус заявки — в личном кабинете", cabHint:"Войдите в кабинет, чтобы следить за статусом заявок", adminLink:"Вход для директора", openOrder:"Открыть заявку",
     emptyH:"Заявка пуста", emptyP:"Добавьте товары из каталога: выберите количество мешков и нажмите «В заявку».",
     remove:"Убрать", total:"Итого",
     fName:"Ваше имя", fCity:"Город", fPhone:"Телефон",
@@ -480,7 +491,7 @@ const T = {
     s4h:"To'lov va jo'natish", s4p:"Mahsulotni shahringizga o'zimiz jo'natamiz.",
     cTitle:"Aloqa", cSub:"Qo'ng'iroq qiling yoki yozing — mavjudlik, narx va yetkazib berish bo'yicha javob beramiz.",
     cPhone:"Telefon", cAddr:"Manzil", cHours:"Ish vaqti", addr:"Toshkent sh.", hours:"Du–Sha, 9:00–18:00",
-    footNote:"Faqat ulgurji savdo", adminLink:"Direktor uchun kirish", openOrder:"Buyurtmani ochish",
+    footNote:"Faqat ulgurji savdo", cabinet:"Kabinet", myCabinet:"Kabinetim", trackInCab:"Buyurtma holati — shaxsiy kabinetda", cabHint:"Buyurtmalar holatini kuzatish uchun kabinetga kiring", adminLink:"Direktor uchun kirish", openOrder:"Buyurtmani ochish",
     emptyH:"Buyurtma bo'sh", emptyP:"Katalogdan mahsulot qo'shing: qoplar sonini tanlang va «Buyurtmaga» tugmasini bosing.",
     remove:"O'chirish", total:"Jami",
     fName:"Ismingiz", fCity:"Shahar", fPhone:"Telefon",
@@ -684,7 +695,8 @@ async function sendToCrm(btn){
     if (error) throw error;
     cart = {}; for (const k in qty) delete qty[k]; save();
     renderGrid(); renderOrder();
-    $("#lines").innerHTML = `<div class="empty ok"><b>✓ ${esc(t("sentOk"))}</b></div>`;
+    $("#lines").innerHTML = `<div class="empty ok"><b>✓ ${esc(t("sentOk"))}</b><a href="cabinet.html">${esc(me ? t("trackInCab") : t("cabHint"))} →</a></div>`;
+    if (me) saveProfile(name, phone, city);
   } catch (e) {
     console.error(e);
     flash(t("sendErr"), true);
@@ -753,8 +765,43 @@ else { tl.textContent = "@—"; tl.removeAttribute("href"); }
 $("#year").textContent = new Date().getFullYear();
 $("#demoNote").hidden = !(sb && sb.demo);
 
+/* личный кабинет: если клиент вошёл — подставляем его данные в заявку */
+let me = null, myProfile = null;
+async function initAccount(){
+  if (!sb || !sb.auth) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    me = data && data.session ? data.session.user : null;
+    const a = $(".acct-btn");
+    a.classList.toggle("in", !!me);
+    a.querySelector("[data-acct-label]").dataset.i18n = me ? "myCabinet" : "cabinet";
+    a.querySelector("[data-acct-label]").textContent = t(me ? "myCabinet" : "cabinet");
+    if (!me) return;
+    const r = await sb.from("customers").select("*").eq("user_id", me.id);
+    myProfile = (r.data && r.data[0]) || null;
+    if (myProfile) {
+      if (!$("#fName").value) $("#fName").value = myProfile.name || "";
+      if (!$("#fCity").value) $("#fCity").value = myProfile.city || "";
+      if (!$("#fPhone").value) $("#fPhone").value = myProfile.phone || "";
+      updateLinks();
+    }
+  } catch (e) { console.error(e); }
+}
+// после заявки дополняем «Мои данные», если там что-то пусто
+async function saveProfile(name, phone, city){
+  try {
+    const p = myProfile || { user_id: me.id, email: me.email || "", name: "", phone: "", city: "" };
+    const v = { user_id: me.id, email: p.email || me.email || "", name: p.name || name, phone: p.phone || phone, city: p.city || city };
+    if (v.name !== p.name || v.phone !== p.phone || v.city !== p.city || !myProfile) {
+      const { error } = await sb.from("customers").upsert(v);
+      if (!error) myProfile = v;
+    }
+  } catch (e) { console.error(e); }
+}
+
 applyLang();
-loadProducts();
+loadProducts().then(() => { if (location.hash === "#order") { history.replaceState(null, "", location.pathname); openOrder(true); } });
+initAccount();
 </script>
 </body>
 </html>

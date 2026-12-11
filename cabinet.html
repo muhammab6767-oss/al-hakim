@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15803D">
+<title>Al Hakim — личный кабинет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F4F6; --card:#fff; --text:#1A1D23; --muted:#6B7280; --line:#E5E7EB; --img:#F1F3F6;
+    --g:#15803D; --g-dark:#166534; --g-soft:#E7F6EC; --orange:#D97706; --red:#DC2626; --blue:#2563EB; --violet:#7C3AED;
+    --font:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  a{color:inherit}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  :focus-visible{outline:3px solid rgba(21,128,61,.4);outline-offset:2px;border-radius:8px}
+  [hidden]{display:none !important}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;white-space:nowrap;text-decoration:none}
+  .btn-g{background:var(--g);color:#fff}.btn-g:hover{background:var(--g-dark)}
+  .btn-line{background:var(--card);border:1px solid var(--line)}.btn-line:hover{border-color:var(--g);color:var(--g)}
+  .btn-sm{height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+  .btn:disabled{opacity:.55;cursor:wait}
+  input{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+  input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(21,128,61,.15)}
+  label{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:500}
+  .err{color:var(--red);font-size:14px;min-height:1.2em}
+  .ok{color:var(--g);font-size:14px;min-height:1.2em}
+
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+  .mark{width:38px;height:38px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
+  .logo b{font-size:18px;display:block;line-height:1.1}.logo small{font-size:12px;color:var(--muted)}
+  .lang{display:flex;background:var(--bg);border-radius:10px;padding:3px}
+  .lang button{font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;color:var(--muted)}
+  .lang button[aria-pressed="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  main{padding:28px 0 60px}
+  h1{font-size:26px;line-height:1.2;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:20px}
+  .card{background:var(--card);border-radius:16px;padding:22px}
+
+  /* вход / регистрация */
+  .auth{max-width:440px;margin:0 auto}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:18px}
+  .tabs button{height:40px;border-radius:9px;font-weight:600;color:var(--muted)}
+  .tabs button[aria-selected="true"]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .auth form{display:grid;gap:12px}
+  .perks{display:grid;gap:6px;margin-top:18px;color:var(--muted);font-size:14px}
+  .perks li{list-style:none;display:flex;gap:8px}
+  .perks li::before{content:"✓";color:var(--g);font-weight:700}
+
+  /* кабинет */
+  .hello{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px}
+  .hello h1{margin:0 auto 0 0}
+  .sec-title{font-size:19px;margin:26px 0 12px}
+  .olist{display:grid;gap:12px}
+  .order{background:var(--card);border-radius:16px;padding:18px;display:grid;gap:12px}
+  .ohead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .ohead b{font-size:16px}
+  .ohead .date{color:var(--muted);font-size:13px}
+  .st{margin-left:auto;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+  .st.new{background:#DBEAFE;color:#1D4ED8}
+  .st.work{background:#FEF3C7;color:#92400E}
+  .st.sent{background:#EDE9FE;color:#5B21B6}
+  .st.done{background:var(--g-soft);color:var(--g-dark)}
+  .st.cancel{background:#F3F4F6;color:var(--muted)}
+  .steps{display:flex;gap:4px}
+  .steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+  .steps span.on{background:var(--g)}
+  .items{width:100%;border-collapse:collapse;font-size:14px}
+  .items td{padding:6px 0;border-bottom:1px solid var(--line)}
+  .items td.r{text-align:right;white-space:nowrap;padding-left:10px}
+  .items tfoot td{font-weight:700;border-bottom:0}
+  .ofoot{display:flex;justify-content:flex-end}
+  .empty{background:var(--card);border-radius:16px;padding:32px;text-align:center;color:var(--muted)}
+  .empty .btn{margin-top:14px}
+  .profile{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .profile .full{grid-column:1/-1}
+  .profile .row{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 40px);text-align:center}
+  .toast.show{opacity:1}.toast.bad{background:var(--red)}
+  .demo{background:#FEF3C7;color:#92400E;font-size:13px;text-align:center;padding:8px 12px}
+
+  @media (max-width:640px){
+    header .wrap{height:58px;gap:8px}
+    .logo small{display:none}
+    .back-txt{display:none}
+    h1{font-size:22px}
+    .card{padding:18px}
+    .profile{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Al Hakim"><span class="mark">AH</span><span><b>Al Hakim</b><small data-i18n="cab">личный кабинет</small></span></a>
+    <div class="lang" role="group" aria-label="Язык / Til">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="uz" aria-pressed="false">UZ</button>
+    </div>
+    <a class="btn btn-line btn-sm" href="index.html">← <span class="back-txt" data-i18n="toShop">В каталог</span></a>
+  </div>
+</header>
+<p class="demo" id="demoNote" hidden>Демо-режим: база не подключена.</p>
+
+<main class="wrap">
+  <p id="loading" class="sub" data-i18n="loading">Загрузка…</p>
+
+  <!-- ВХОД / РЕГИСТРАЦИЯ -->
+  <section class="auth" id="authView" hidden>
+    <h1 data-i18n="authTitle">Личный кабинет</h1>
+    <p class="sub" data-i18n="authSub">Войдите, чтобы видеть свои заявки и их статус.</p>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-mode="in" data-i18n="tabIn">Вход</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="up" data-i18n="tabUp">Регистрация</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label data-only="up"><span data-i18n="name">Ваше имя</span><input id="aName" autocomplete="name" maxlength="100"></label>
+        <label data-only="up"><span data-i18n="phone">Телефон</span><input id="aPhone" type="tel" autocomplete="tel" maxlength="30" placeholder="+998 __ ___-__-__"></label>
+        <label data-only="up"><span data-i18n="city">Город</span><input id="aCity" autocomplete="address-level2" maxlength="100"></label>
+        <label><span data-i18n="email">Почта</span><input id="aEmail" type="email" autocomplete="username" maxlength="200" placeholder="name@mail.com"></label>
+        <label><span data-i18n="pass">Пароль</span><input id="aPass" type="password" autocomplete="current-password" maxlength="72"></label>
+        <p class="err" id="aErr" role="alert"></p>
+        <button class="btn btn-g" type="submit" id="aBtn" data-i18n="doIn">Войти</button>
+      </form>
+      <ul class="perks">
+        <li data-i18n="perk1">Все ваши заявки и их статус в одном месте</li>
+        <li data-i18n="perk2">Повторить прошлый заказ одной кнопкой</li>
+        <li data-i18n="perk3">Имя, телефон и город подставляются в заявку сами</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- КАБИНЕТ -->
+  <section id="cabView" hidden>
+    <div class="hello">
+      <h1 id="hello"></h1>
+      <a class="btn btn-g btn-sm" href="index.html#catalog" data-i18n="newOrder">Новая заявка</a>
+      <button class="btn btn-line btn-sm" id="logout" data-i18n="logout">Выйти</button>
+    </div>
+
+    <h2 class="sec-title" data-i18n="myOrders">Мои заявки</h2>
+    <div class="olist" id="olist"></div>
+
+    <h2 class="sec-title" data-i18n="myData">Мои данные</h2>
+    <form class="card profile" id="profForm" novalidate>
+      <label><span data-i18n="name">Ваше имя</span><input id="pName" autocomplete="name" maxlength="100"></label>
+      <label><span data-i18n="phone">Телефон</span><input id="pPhone" type="tel" autocomplete="tel" maxlength="30"></label>
+      <label><span data-i18n="city">Город</span><input id="pCity" autocomplete="address-level2" maxlength="100"></label>
+      <label><span data-i18n="email">Почта</span><input id="pEmail" disabled></label>
+      <div class="row">
+        <button class="btn btn-g" type="submit" id="pBtn" data-i18n="save">Сохранить</button>
+        <span class="ok" id="pMsg" role="status"></span>
+      </div>
+      <p class="full sub" style="margin:0;font-size:13px" data-i18n="dataHint">Эти данные подставляются в заявку автоматически.</p>
+    </form>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+const { CFG, esc, fmt, money, dateTimeRu, normProduct } = window.AH;
+const sb = window.AH.makeClient();
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+const T = {
+  ru:{
+    cab:"личный кабинет", toShop:"В каталог", loading:"Загрузка…",
+    authTitle:"Личный кабинет", authSub:"Войдите, чтобы видеть свои заявки и их статус.",
+    tabIn:"Вход", tabUp:"Регистрация", doIn:"Войти", doUp:"Зарегистрироваться", wait:"Подождите…",
+    name:"Ваше имя", phone:"Телефон", city:"Город", email:"Почта", pass:"Пароль",
+    perk1:"Все ваши заявки и их статус в одном месте", perk2:"Повторить прошлый заказ одной кнопкой", perk3:"Имя, телефон и город подставляются в заявку сами",
+    hello:n => n ? `Здравствуйте, ${n}!` : "Здравствуйте!", newOrder:"Новая заявка", logout:"Выйти",
+    myOrders:"Мои заявки", myData:"Мои данные", save:"Сохранить", saved:"Сохранено", dataHint:"Эти данные подставляются в заявку автоматически.",
+    noOrders:"У вас пока нет заявок. Выберите товары в каталоге и отправьте заявку — она появится здесь.", toCatalog:"Перейти в каталог",
+    order:"Заявка №", bags:"меш.", pcs:"шт", total:"Итого", repeat:"Повторить заявку",
+    st:{ new:"Новая", work:"В работе", sent:"Отправлена", done:"Выполнена", cancel:"Отменена" },
+    repeatNone:"Этих товаров сейчас нет в наличии.", repeatPart:"Часть товаров сейчас нет в наличии — добавили только то, что есть.",
+    e_fill:"Заполните почту и пароль.", e_email:"Проверьте почту — похоже, в ней ошибка.", e_pass:"Пароль — не меньше 6 символов.",
+    e_name:"Укажите имя и телефон.", e_login:"Неверная почта или пароль.", e_exists:"Эта почта уже зарегистрирована. Нажмите «Вход».",
+    e_net:"Нет связи с сервером. Проверьте интернет.", e_gen:"Не получилось. Попробуйте ещё раз.",
+    e_load:"Не удалось загрузить заявки. Обновите страницу.",
+  },
+  uz:{
+    cab:"shaxsiy kabinet", toShop:"Katalogga", loading:"Yuklanmoqda…",
+    authTitle:"Shaxsiy kabinet", authSub:"Buyurtmalaringiz va ularning holatini ko‘rish uchun kiring.",
+    tabIn:"Kirish", tabUp:"Ro‘yxatdan o‘tish", doIn:"Kirish", doUp:"Ro‘yxatdan o‘tish", wait:"Kuting…",
+    name:"Ismingiz", phone:"Telefon", city:"Shahar", email:"Pochta", pass:"Parol",
+    perk1:"Barcha buyurtmalaringiz va holati bir joyda", perk2:"Oldingi buyurtmani bitta tugma bilan takrorlash", perk3:"Ism, telefon va shahar buyurtmaga o‘zi qo‘yiladi",
+    hello:n => n ? `Assalomu alaykum, ${n}!` : "Assalomu alaykum!", newOrder:"Yangi buyurtma", logout:"Chiqish",
+    myOrders:"Mening buyurtmalarim", myData:"Mening ma’lumotlarim", save:"Saqlash", saved:"Saqlandi", dataHint:"Bu ma’lumotlar buyurtmaga avtomatik qo‘yiladi.",
+    noOrders:"Hozircha buyurtmalaringiz yo‘q. Katalogdan mahsulot tanlab, buyurtma yuboring — u shu yerda paydo bo‘ladi.", toCatalog:"Katalogga o‘tish",
+    order:"Buyurtma №", bags:"qop", pcs:"dona", total:"Jami", repeat:"Buyurtmani takrorlash",
+    st:{ new:"Yangi", work:"Jarayonda", sent:"Jo‘natildi", done:"Bajarildi", cancel:"Bekor qilindi" },
+    repeatNone:"Bu mahsulotlar hozir mavjud emas.", repeatPart:"Ba’zi mahsulotlar hozir yo‘q — faqat borlari qo‘shildi.",
+    e_fill:"Pochta va parolni kiriting.", e_email:"Pochtani tekshiring — xato bor shekilli.", e_pass:"Parol kamida 6 belgi bo‘lsin.",
+    e_name:"Ism va telefonni kiriting.", e_login:"Pochta yoki parol noto‘g‘ri.", e_exists:"Bu pochta allaqachon ro‘yxatdan o‘tgan. «Kirish»ni bosing.",
+    e_net:"Server bilan aloqa yo‘q. Internetni tekshiring.", e_gen:"Bo‘lmadi. Qayta urinib ko‘ring.",
+    e_load:"Buyurtmalarni yuklab bo‘lmadi. Sahifani yangilang.",
+  }
+};
+let lang = "ru";
+try { const l = localStorage.getItem("alhakim-lang"); if (l === "uz" || l === "ru") lang = l; } catch(e) {}
+const t = k => T[lang][k];
+
+let mode = "in", user = null, profile = null, orders = [];
+
+let toastT;
+function toast(msg, bad){ const el = $("#toast"); el.textContent = msg; el.classList.toggle("bad", !!bad); el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), bad ? 5000 : 2600); }
+function errMsg(e){
+  const m = (e && (e.message || e.error_description)) || String(e || "");
+  if (/Invalid login/i.test(m)) return t("e_login");
+  if (/already registered|already been registered|exists/i.test(m)) return t("e_exists");
+  if (/Password should be|at least 6/i.test(m)) return t("e_pass");
+  if (/invalid.*email|email.*invalid|valid email/i.test(m)) return t("e_email");
+  if (/Failed to fetch|NetworkError|network/i.test(m)) return t("e_net");
+  return t("e_gen");
+}
+
+/* ---------- язык ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach(e => { const v = T[lang][e.dataset.i18n]; if (typeof v === "string") e.textContent = v; });
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  setMode(mode);
+  if (user) { renderHello(); renderOrders(); }
+}
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang; try { localStorage.setItem("alhakim-lang", lang); } catch(e) {} applyLang();
+}));
+
+/* ---------- вход / регистрация ---------- */
+function setMode(m){
+  mode = m;
+  $$("[data-mode]").forEach(b => b.setAttribute("aria-selected", b.dataset.mode === m));
+  $$("[data-only='up']").forEach(el => el.hidden = m !== "up");
+  $("#aBtn").textContent = m === "up" ? t("doUp") : t("doIn");
+  $("#aPass").autocomplete = m === "up" ? "new-password" : "current-password";
+  $("#aErr").textContent = "";
+}
+$$("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+
+$("#authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("#aEmail").value.trim(), password = $("#aPass").value;
+  const name = $("#aName").value.trim(), phone = $("#aPhone").value.trim(), city = $("#aCity").value.trim();
+  const err = $("#aErr");
+  if (!email || !password) { err.textContent = t("e_fill"); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = t("e_email"); return; }
+  if (mode === "up" && password.length < 6) { err.textContent = t("e_pass"); return; }
+  if (mode === "up" && (!name || phone.replace(/\D/g, "").length < 5)) { err.textContent = t("e_name"); return; }
+  const btn = $("#aBtn"); btn.disabled = true; btn.textContent = t("wait"); err.textContent = "";
+  try {
+    if (mode === "up") {
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) throw error;
+      // если почта уже есть, Supabase возвращает пользователя без «identities»
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error("already registered");
+      if (!data.session) { const r = await sb.auth.signInWithPassword({ email, password }); if (r.error) throw r.error; }
+      const s = (await sb.auth.getSession()).data.session;
+      user = s.user;
+      await sb.from("customers").upsert({ user_id: user.id, email, name, phone, city });
+    } else {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      user = data.session.user;
+    }
+    $("#aPass").value = "";
+    await showCabinet();
+  } catch (ex) {
+    console.error(ex); err.textContent = errMsg(ex);
+  } finally { btn.disabled = false; btn.textContent = mode === "up" ? t("doUp") : t("doIn"); }
+});
+
+$("#logout").addEventListener("click", async () => {
+  await sb.auth.signOut(); user = null; profile = null; orders = [];
+  $("#cabView").hidden = true; $("#authView").hidden = false; setMode("in");
+});
+
+/* ---------- кабинет ---------- */
+async function showCabinet(){
+  $("#authView").hidden = true; $("#loading").hidden = true; $("#cabView").hidden = false;
+  $("#olist").innerHTML = `<p class="sub">${esc(t("loading"))}</p>`;
+  const [prof] = await Promise.all([
+    sb.from("customers").select("*").eq("user_id", user.id),
+    loadOrders(),
+  ]);
+  profile = (prof.data && prof.data[0]) || null;
+  if (!profile) { // кабинет без профиля (например, старый аккаунт) — создаём пустой
+    profile = { user_id: user.id, email: user.email || "", name: "", phone: "", city: "" };
+    await sb.from("customers").upsert(profile);
+  }
+  $("#pName").value = profile.name || ""; $("#pPhone").value = profile.phone || "";
+  $("#pCity").value = profile.city || ""; $("#pEmail").value = user.email || profile.email || "";
+  renderHello();
+}
+function renderHello(){ $("#hello").textContent = T[lang].hello(profile && profile.name); }
+
+async function loadOrders(){
+  const { data, error } = await sb.rpc("my_orders");
+  if (error) { console.error(error); $("#olist").innerHTML = `<div class="empty">${esc(t("e_load"))}</div>`; return; }
+  orders = data || [];
+  renderOrders();
+}
+const FLOW = ["new", "work", "sent", "done"];
+function renderOrders(){
+  if (!orders.length) {
+    $("#olist").innerHTML = `<div class="empty">${esc(t("noOrders"))}<br><a class="btn btn-g" href="index.html#catalog">${esc(t("toCatalog"))}</a></div>`;
+    return;
+  }
+  const st = T[lang].st;
+  $("#olist").innerHTML = orders.map(o => {
+    const items = Array.isArray(o.items) ? o.items : [];
+    const stepN = FLOW.indexOf(o.status);
+    return `<article class="order">
+      <div class="ohead">
+        <b>${esc(t("order"))}${esc(o.id)}</b><span class="date">${esc(dateTimeRu(o.created_at))}</span>
+        <span class="st ${esc(o.status)}">${esc(st[o.status] || o.status)}</span>
+      </div>
+      ${o.status !== "cancel" ? `<div class="steps" aria-hidden="true">${FLOW.map((_, i) => `<span class="${i <= stepN ? "on" : ""}"></span>`).join("")}</div>` : ""}
+      <table class="items">
+        <tbody>${items.map(it => `<tr><td>${esc(it.art)} · ${esc(it.name)}</td><td class="r">${fmt(it.bags)} ${esc(t("bags"))}</td><td class="r">${money(it.sum)}</td></tr>`).join("")}</tbody>
+        <tfoot><tr><td>${esc(t("total"))}</td><td class="r">${fmt(o.total_bags)} ${esc(t("bags"))}</td><td class="r">${money(o.total_sum)}</td></tr></tfoot>
+      </table>
+      <div class="ofoot"><button class="btn btn-line btn-sm" data-repeat="${esc(o.id)}">↻ ${esc(t("repeat"))}</button></div>
+    </article>`;
+  }).join("");
+}
+
+// повторить заявку: кладём те же товары в корзину сайта (только то, что есть в наличии)
+$("#olist").addEventListener("click", async e => {
+  const b = e.target.closest("[data-repeat]"); if (!b) return;
+  const o = orders.find(x => String(x.id) === b.dataset.repeat); if (!o) return;
+  b.disabled = true;
+  const { data, error } = await sb.from("products").select("*").eq("active", true);
+  b.disabled = false;
+  if (error) return toast(errMsg(error), true);
+  const prods = (data || []).map(normProduct);
+  let cart = {}; try { cart = JSON.parse(localStorage.getItem("alhakim-cart") || "{}") || {}; } catch(_) {}
+  let added = 0, missed = 0;
+  for (const it of (o.items || [])) {
+    const p = prods.find(x => x.art === it.art);
+    if (!p || !(p.stock > 0)) { missed++; continue; }
+    cart[p.art] = Math.max(1, Math.min(p.stock, Number(it.bags) || 1)); added++;
+  }
+  if (!added) return toast(t("repeatNone"), true);
+  try { localStorage.setItem("alhakim-cart", JSON.stringify(cart)); } catch(_) {}
+  if (missed) { toast(t("repeatPart")); setTimeout(() => location.href = "index.html#order", 1500); }
+  else location.href = "index.html#order";
+});
+
+$("#profForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = { user_id: user.id, email: user.email || "", name: $("#pName").value.trim().slice(0, 100), phone: $("#pPhone").value.trim().slice(0, 30), city: $("#pCity").value.trim().slice(0, 100) };
+  const btn = $("#pBtn"); btn.disabled = true; $("#pMsg").textContent = "";
+  const { error } = await sb.from("customers").upsert(v);
+  btn.disabled = false;
+  if (error) return toast(errMsg(error), true);
+  profile = v; renderHello(); $("#pMsg").textContent = "✓ " + t("saved");
+  setTimeout(() => $("#pMsg").textContent = "", 2500);
+});
+
+/* ---------- старт ---------- */
+async function init(){
+  applyLang();
+  $("#demoNote").hidden = !(sb && sb.demo);
+  if (!sb) { $("#loading").textContent = t("e_net"); return; }
+  if (location.hash === "#register") setMode("up");
+  const { data } = await sb.auth.getSession();
+  if (data && data.session) { user = data.session.user; await showCabinet(); }
+  else { $("#loading").hidden = true; $("#authView").hidden = false; }
+}
+init();
+</script>
+</body>
+</html>

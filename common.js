@@ -59,6 +59,7 @@
       if (mem) return mem;
       try { mem = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { mem = null; }
       if (!mem || !Array.isArray(mem.products)) mem = { products: DEMO_PRODUCTS.map(p => ({ ...p })), orders: [], nextOrder: 1 };
+      mem.customers ||= [];
       return mem;
     };
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
@@ -71,6 +72,7 @@
       eq(k, v) { this.f.push([k, v]); return this; }
       order(k, opt) { this.o.push([k, !opt || opt.ascending !== false]); return this; }
       insert(v) { this.op = "insert"; this.v = v; return this; }
+      upsert(v) { this.op = "upsert"; this.v = v; return this; }
       update(v) { this.op = "update"; this.v = v; return this; }
       delete() { this.op = "delete"; return this; }
       then(res, rej) { return new Promise(r => setTimeout(() => r(this.run()), 120)).then(res, rej); }
@@ -79,12 +81,17 @@
         if (!rows) return { data: null, error: { message: "Нет таблицы " + this.t } };
         const match = r => this.f.every(([k, v]) => r[k] === v);
         const now = new Date().toISOString();
+        if (this.op === "upsert") {
+          for (const v of [].concat(this.v)) { const r = rows.find(x => x.user_id === v.user_id); r ? Object.assign(r, v) : rows.push({ ...v }); }
+          save(); return { data: null, error: null };
+        }
         if (this.op === "insert") {
           for (const v of [].concat(this.v)) {
             if (this.t === "products") {
               if (rows.some(r => r.art === v.art)) return { error: { message: "Артикул " + v.art + " уже есть" } };
               rows.push({ id: "demo-" + Math.random().toString(36).slice(2), created_at: now, updated_at: now, active: true, sort: 0, ...v });
-            } else rows.push({ id: db.nextOrder++, created_at: now, status: "new", note: "", ...v });
+            } else if (this.t === "orders") rows.push({ id: db.nextOrder++, created_at: now, status: "new", note: "", user_id: session && session.user.id || null, ...v });
+            else rows.push({ ...v });
           }
           save(); return { data: null, error: null };
         }
@@ -98,11 +105,18 @@
     return {
       demo: true,
       from: t => new Q(t),
-      rpc: async name => ({ data: name === "is_admin" ? !!session : null, error: null }),
+      rpc: async name => name === "my_orders"
+        ? { data: session ? load().orders.filter(o => o.user_id === session.user.id).slice().reverse() : [], error: null }
+        : { data: name === "is_admin" ? !!session : null, error: null },
       auth: {
         getSession: async () => ({ data: { session } }),
+        signUp: async ({ email }) => {
+          session = { user: { email, id: "demo-" + email, identities: [{}] } };
+          try { sessionStorage.setItem("alhakim-demo-session", JSON.stringify(session)); } catch (e) {}
+          return { data: { session, user: session.user }, error: null };
+        },
         signInWithPassword: async ({ email }) => {
-          session = { user: { email } };
+          session = { user: { email, id: "demo-" + email } };
           try { sessionStorage.setItem("alhakim-demo-session", JSON.stringify(session)); } catch (e) {}
           return { data: { session }, error: null };
         },
